@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Muntu Connected — Cape Town Fynbos & Protea theme
+   Tailwind v4: design tokens live in @theme (no tailwind.config.js needed).
+   ========================================================================== */
+
+:root {
+  --protea-pink: #b37478;
+  --fynbos-green: #707849;
+  --granite-grey: #69757a;
+  --sandstone: #c8b08b;
+
+  /* Darker shades for text-on-canvas contrast (WCAG AA >= 4.5:1 on canvas) */
+  --protea-pink-deep: #8a4f53;
+  --fynbos-green-deep: #4f5532;
+  --granite-grey-deep: #46525a;
+  --sandstone-deep: #7d6640;
+
+  --canvas: #f7f1e8;          /* warm off-white sandstone tint */
+  --canvas-raised: #fdfaf5;   /* card surface */
+  --ink: #2b2a26;             /* primary text */
+  --ink-soft: #57544d;        /* secondary text */
+  --line: #ddd0bc;            /* 1px geometric borders */
+}
+
+/* High-contrast accessibility mode (toggled from the header). */
+html[data-contrast="high"] {
+  --protea-pink: #7a2f35;
+  --fynbos-green: #3b4220;
+  --granite-grey: #2c363b;
+  --sandstone: #6b5326;
+  --protea-pink-deep: #5e1f24;
+  --fynbos-green-deep: #2a3015;
+  --granite-grey-deep: #1d2427;
+  --sandstone-deep: #4d3a16;
+  --canvas: #ffffff;
+  --canvas-raised: #ffffff;
+  --ink: #000000;
+  --ink-soft: #1f1f1f;
+  --line: #000000;
+}
+html[data-text="large"] { font-size: 112.5%; }
+
+@theme inline {
+  --color-protea: var(--protea-pink);
+  --color-protea-deep: var(--protea-pink-deep);
+  --color-fynbos: var(--fynbos-green);
+  --color-fynbos-deep: var(--fynbos-green-deep);
+  --color-granite: var(--granite-grey);
+  --color-granite-deep: var(--granite-grey-deep);
+  --color-sandstone: var(--sandstone);
+  --color-sandstone-deep: var(--sandstone-deep);
+  --color-canvas: var(--canvas);
+  --color-raised: var(--canvas-raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), ui-serif, Georgia, serif;
+
+  --radius-organic: 1.75rem 1.25rem 1.9rem 1.15rem;  /* hand-shaped card */
+  --radius-pebble: 2rem 1.4rem 2rem 1.6rem;
+
+  --shadow-soft: 0 1px 2px rgb(60 45 25 / 0.06), 0 6px 18px -6px rgb(60 45 25 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(60 45 25 / 0.08), 0 14px 32px -10px rgb(60 45 25 / 0.22);
+}
+
+@layer base {
+  body {
+    background-color: var(--canvas);
+    /* Subtle natural paper/sandstone grain — pure CSS, zero network cost. */
+    background-image:
+      radial-gradient(rgb(125 102 64 / 0.05) 1px, transparent 1px),
+      radial-gradient(rgb(112 120 73 / 0.04) 1px, transparent 1px);
+    background-size: 22px 22px, 34px 34px;
+    background-position: 0 0, 11px 17px;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  html[data-contrast="high"] body { background-image: none; }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--fynbos-green-deep);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Heavy handcrafted display heading with geometric underline border. */
+  .display-heading {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+  .geo-rule {
+    height: 8px;
+    background:
+      linear-gradient(135deg, var(--protea-pink) 25%, transparent 25%) -4px 0 / 8px 8px,
+      linear-gradient(225deg, var(--protea-pink) 25%, transparent 25%) -4px 0 / 8px 8px,
+      linear-gradient(315deg, var(--fynbos-green) 25%, transparent 25%) 0 0 / 8px 8px,
+      linear-gradient(45deg, var(--fynbos-green) 25%, transparent 25%) 0 0 / 8px 8px;
+    opacity: 0.55;
+  }
+
+  .card {
+    background: var(--canvas-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-organic);
+    box-shadow: var(--shadow-soft);
+  }
+  .card-interactive { transition: box-shadow 150ms, transform 150ms; }
+  .card-interactive:hover { box-shadow: var(--shadow-lift); transform: translateY(-1px); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    border-radius: 999px; padding: 0.55rem 1.1rem;
+    font-weight: 600; font-size: 0.9rem; border: 1px solid transparent;
+    transition: background 150ms, border-color 150ms;
+    min-height: 2.5rem; /* touch target */
+  }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-primary { background: var(--fynbos-green-deep); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--fynbos-green); }
+  .btn-accent { background: var(--protea-pink-deep); color: #fff; }
+  .btn-accent:hover:not(:disabled) { background: var(--protea-pink); }
+  .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+  .btn-ghost:hover:not(:disabled) { background: rgb(200 176 139 / 0.18); }
+
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 0.35rem 0.85rem; font-size: 0.85rem; font-weight: 500;
+    background: var(--canvas-raised); color: var(--ink);
+    min-height: 2.25rem;
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--granite-grey-deep); color: #fff; border-color: var(--granite-grey-deep);
+  }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    border-radius: 999px; padding: 0.15rem 0.6rem;
+    font-size: 0.75rem; font-weight: 600; border: 1px solid currentColor;
+    background: var(--canvas-raised);
+  }
+
+  .field {
+    width: 100%; border: 1px solid var(--line); border-radius: 0.9rem;
+    background: var(--canvas-raised); padding: 0.6rem 0.85rem; color: var(--ink);
+  }
+  .label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 0.3rem; }
+}
+
+/* Low Data Mode: hide decorative imagery, swap to text placeholders. */
+html[data-low-data="true"] .ld-hide { display: none !important; }
+html[data-low-data="true"] body { background-image: none; }
+html:not([data-low-data="true"]) .ld-only { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
