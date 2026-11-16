@@ -211,6 +211,60 @@ export function SunIcon(p: IconProps) {
   );
 }
 
+export function MoonIcon(p: IconProps) {
+  return (
+    <Icon {...p}>
+      <path d="M19.6 14.6A8 8 0 0 1 9.4 4.4a8 8 0 1 0 10.2 10.2Z" />
+      <path d="M16.4 4.2v2.4M15.2 5.4h2.4M19.6 8.6v1.6M18.8 9.4h1.6" strokeWidth={1.2} />
+    </Icon>
+  );
+}
+
+export function HomeIcon(p: IconProps) {
+  return (
+    <Icon {...p}>
+      <path d="M3.6 11.2 12 4l8.4 7.2" />
+      <path d="M5.8 9.6V20h12.4V9.6M10 20v-5.4h4V20" />
+    </Icon>
+  );
+}
+
+export function GridViewIcon(p: IconProps) {
+  return (
+    <Icon {...p}>
+      <rect x="3.6" y="3.6" width="7" height="7" rx="2" /><rect x="13.4" y="3.6" width="7" height="7" rx="2" />
+      <rect x="3.6" y="13.4" width="7" height="7" rx="2" /><rect x="13.4" y="13.4" width="7" height="7" rx="2" />
+    </Icon>
+  );
+}
+
+export function MapIcon(p: IconProps) {
+  return (
+    <Icon {...p}>
+      <path d="M3.4 6.4 9 4l6 2.4L20.6 4v13.6L15 20l-6-2.4-5.6 2.4V6.4Z" />
+      <path d="M9 4v13.6M15 6.4V20" />
+    </Icon>
+  );
+}
+
+export function SwipeIcon(p: IconProps) {
+  return (
+    <Icon {...p}>
+      <rect x="6.4" y="3.4" width="11.2" height="15" rx="2.6" transform="rotate(-8 12 11)" />
+      <path d="M4 20.4h5M15 20.4h5M17.6 18.4l2.4 2-2.4 2" strokeWidth={1.3} />
+    </Icon>
+  );
+}
+
+export function ChevronIcon({ dir = "right", ...p }: IconProps & { dir?: "left" | "right" | "down" }) {
+  const d = dir === "left" ? "M14.6 5.6 8.2 12l6.4 6.4" : dir === "down" ? "M5.6 9.4 12 15.8l6.4-6.4" : "M9.4 5.6 15.8 12l-6.4 6.4";
+  return (
+    <Icon {...p}>
+      <path d={d} strokeWidth={1.9} />
+    </Icon>
+  );
+}
+
 export function HeartIcon({ filled, ...p }: IconProps & { filled?: boolean }) {
   return (
     <Icon {...p}>

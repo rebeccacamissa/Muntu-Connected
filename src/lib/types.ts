@@ -35,6 +35,7 @@ export interface PreorderBatch {
   limit: number;
   reserved: number;
   closesAt: number; // epoch ms
+  opensAt?: number; // epoch ms, drives the countdown ring
   pickupSlots: { id: string; label: string; capacity: number; booked: number }[];
 }
 

@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Muntu Connected
 
-## Getting Started
+Cape Town community directory connecting informal solopreneurs and mainstream businesses with customers. Built with Next.js 16 (App Router, Cache Components), React 19 and Tailwind CSS v4.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # optional in dev
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+In development the store seeds demo data and these accounts (password `muntu-demo-2026`):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Email | Role |
+|---|---|
+| customer@demo.muntu | Customer |
+| business@demo.muntu | Business (mainstream electrician, Trades & Hustle) |
+| dj@demo.muntu | Business (informal DJ, Sound and Vibe) |
+| admin@demo.muntu | Admin |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Delete `.data/db.json` to reset the data.
 
-## Learn More
+## Where things live
 
-To learn more about Next.js, take a look at the following resources:
+| Area | Files |
+|---|---|
+| Theme tokens (colours, fonts, radii, shadows, high-contrast, low-data CSS) | `src/app/globals.css` (Tailwind v4 `@theme`, so there is no `tailwind.config.js`) |
+| Icon library (no emoji anywhere) | `src/components/icons/MuntuIcons.tsx` |
+| Auth: signup/login/email verification | `src/app/auth/*`, `src/lib/{session,auth,crypto,mailer}.ts` |
+| Role routing | `src/proxy.ts` (fast cookie check) + `requireRole()` in each portal (checks the database) |
+| Portals | `src/app/dashboard/{customer,business,admin}` |
+| Directory, filters, badges, cards | `src/app/directory`, `src/components/directory/*` |
+| Industry workflows | `src/components/workflows/*` (gig stand-in, pre-orders, quote estimator, travel fee, route director) |
+| AI bio generator | `src/app/api/bio/route.ts`, `src/components/business/ProfileEditor.tsx` |
+| Community outreach | `src/app/outreach`, `src/components/outreach/*`, `src/lib/compliance.ts` |
+| Data layer | `src/lib/db.ts` (JSON file store; swap for Postgres/Supabase here), `src/lib/types.ts`, `src/lib/seed.ts` |
+| Offline / low data | `src/components/prefs/PrefsProvider.tsx`, `public/sw.js` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Production checklist
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Set `SESSION_SECRET` (32+ chars). The app refuses to start without it in production.
+- Set `ADMIN_INVITE_CODE`, or nobody can register as Admin.
+- Set `RESEND_API_KEY` and `MAIL_FROM`, or verification emails are not sent.
+- Replace the JSON file store with a real database. Serverless hosts have ephemeral disks.
+- Optionally set `ANTHROPIC_API_KEY` for AI-drafted bios. Without it, a template is used.
+- Transit fares in `src/lib/transport.ts` are rough planning estimates, not live operator data.
