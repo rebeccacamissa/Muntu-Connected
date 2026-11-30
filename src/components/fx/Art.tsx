@@ -13,7 +13,7 @@ export function SkylineArt({ className = "" }: { className?: string }) {
         <radialGradient id="sun" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#ffe08a" />
           <stop offset="60%" stopColor="#f9b17a" />
-          <stop offset="100%" stopColor="#e07a5f" stopOpacity="0" />
+          <stop offset="100%" stopColor="#c45a2a" stopOpacity="0" />
         </radialGradient>
       </defs>
       {/* sun rising behind the mountain */}
@@ -68,12 +68,12 @@ export function Protea({ className = "", style }: { className?: string; style?: 
 /** Floating protea and fynbos shapes drifting in the background (#22). */
 export function FloatingFlora({ className = "" }: { className?: string }) {
   const items = [
-    { left: "4%", top: "12%", size: 56, color: "#e0628f", dur: 9, delay: 0 },
-    { left: "84%", top: "8%", size: 44, color: "#e9b949", dur: 11, delay: 1.2 },
-    { left: "70%", top: "62%", size: 64, color: "#2fb2c4", dur: 13, delay: 0.6 },
-    { left: "14%", top: "70%", size: 38, color: "#8fbf3f", dur: 8, delay: 2 },
-    { left: "46%", top: "4%", size: 30, color: "#e07a5f", dur: 10, delay: 0.3 },
-    { left: "92%", top: "80%", size: 34, color: "#5b44c8", dur: 12, delay: 1.6 },
+    { left: "4%", top: "12%", size: 56, color: "#9a4e2e", dur: 9, delay: 0 },
+    { left: "84%", top: "8%", size: 44, color: "#d19a36", dur: 11, delay: 1.2 },
+    { left: "70%", top: "62%", size: 64, color: "#59777a", dur: 13, delay: 0.6 },
+    { left: "14%", top: "70%", size: 38, color: "#59613d", dur: 8, delay: 2 },
+    { left: "46%", top: "4%", size: 30, color: "#c45a2a", dur: 10, delay: 0.3 },
+    { left: "92%", top: "80%", size: 34, color: "#25415c", dur: 12, delay: 1.6 },
   ];
   return (
     <div aria-hidden className={`ld-hide pointer-events-none absolute inset-0 overflow-hidden ${className}`}>

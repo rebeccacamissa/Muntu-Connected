@@ -19,7 +19,29 @@ const g = globalThis as unknown as { __mcQueue?: Promise<unknown> };
 
 async function load(): Promise<DB> {
   try {
-    return JSON.parse(await fs.readFile(FILE, "utf8")) as DB;
+    const db = JSON.parse(await fs.readFile(FILE, "utf8")) as DB;
+    let changed = false;
+    const seed = buildSeed();
+    for (const sample of seed.businesses) {
+      const current = db.businesses.find((business) => business.id === sample.id);
+      if (!current) continue;
+      if (current.availableToday === undefined) { current.availableToday = sample.availableToday; changed = true; }
+      if (current.backupSpec === undefined && sample.backupSpec) { current.backupSpec = sample.backupSpec; changed = true; }
+      if (!current.vouchedBy?.length && sample.vouchedBy?.length) { current.vouchedBy = sample.vouchedBy; changed = true; }
+      if (!current.hours?.length && sample.hours?.length) { current.hours = sample.hours; changed = true; }
+    }
+    for (const sample of seed.outreach) {
+      const current = db.outreach.find((request) => request.id === sample.id);
+      if (!current && ["o-youth-dj-workshop", "o-kitchen-drive"].includes(sample.id)) {
+        db.outreach.push(sample);
+        changed = true;
+      } else if (current && current.status === "open" && sample.status === "open" && current.neededBy < new Date().toISOString().slice(0, 10)) {
+        current.neededBy = sample.neededBy;
+        changed = true;
+      }
+    }
+    if (changed) await save(db);
+    return db;
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
     const db = buildSeed();

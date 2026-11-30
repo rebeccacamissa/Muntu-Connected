@@ -40,7 +40,7 @@ export function OutreachCard({ o, disabledReason, sponsoredBy }: { o: OutreachRe
     <div ref={ref} data-division={o.division} className="h-full [perspective:1200px]">
       <motion.div className="relative h-full [transform-style:preserve-3d]" initial={false} animate={{ rotateY: sponsor ? 180 : 0 }} transition={{ type: "spring", stiffness: 120, damping: 16 }}>
         {/* Front */}
-        <article className="card flex h-full flex-col gap-3 overflow-hidden p-5 [backface-visibility:hidden]">
+        <article aria-hidden={Boolean(sponsor)} className="card flex h-full flex-col gap-3 overflow-hidden p-5 [backface-visibility:hidden]">
           <div className="pattern-beadwork -mx-5 -mt-5 mb-1 h-2 opacity-70" aria-hidden />
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="pill" style={{ background: div.hex }}><I size={14} /> {div.name}</span>
@@ -62,19 +62,25 @@ export function OutreachCard({ o, disabledReason, sponsoredBy }: { o: OutreachRe
             <li className="inline-flex items-center gap-1"><ClockIcon size={14} /> Needed by {new Date(o.neededBy).toLocaleDateString("en-ZA", { day: "numeric", month: "short" })}</li>
             <li>Posted by {o.authorName}</li>
           </ul>
+          <div className="rounded-lg bg-tint-sage p-3">
+            <div className="flex justify-between gap-2 text-xs"><strong>Service goal</strong><span>{sponsor ? "1" : "0"}/1 sponsored</span></div>
+            <div className="mt-2 h-2 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-fynbos-solid transition-[width]" style={{ width: sponsor ? "100%" : "0%" }} /></div>
+            <p className="mt-2 text-xs text-ink-soft">This records an in-kind service sponsorship. Muntu Connect does not collect or transfer money.</p>
+          </div>
           <div className="mt-auto space-y-1 pt-2">
             <button className="btn btn-accent w-full" disabled={pending || Boolean(disabledReason) || Boolean(sponsor)} title={disabledReason} onClick={sponsorIt}>
-              <SponsorCrestIcon size={18} /> {pending ? "Recording..." : "Sponsor This Request"}
+              <SponsorCrestIcon size={18} /> {pending ? "Recording..." : "Sponsor one requested service"}
             </button>
             {disabledReason && <p className="text-xs text-ink-soft">{disabledReason}</p>}
           </div>
         </article>
         {/* Back */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-[1.75rem_1.25rem_1.9rem_1.15rem] p-6 text-center text-white [backface-visibility:hidden] [transform:rotateY(180deg)]" style={{ background: "linear-gradient(135deg,#5b44c8,#e0628f,#e9b949)" }}>
+        <div aria-hidden={!sponsor} className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-[1.75rem_1.25rem_1.9rem_1.15rem] p-6 text-center text-white [backface-visibility:hidden] [transform:rotateY(180deg)]" style={{ background: "linear-gradient(135deg,#20384f,#723d25,#765b2f)" }}>
           <span className="grid h-16 w-16 place-items-center rounded-full bg-white/25"><CheckIcon size={34} /></span>
           <p className="font-display text-2xl font-extrabold">Sponsored!</p>
           <p className="text-sm">by <strong>{sponsor}</strong></p>
           <p className="text-sm text-white/90">&ldquo;{o.title}&rdquo;</p>
+          <p className="rounded-lg bg-white/15 p-3 text-xs">Impact receipt: one requested service marked as sponsored on {new Date(o.sponsoredAt ?? o.createdAt).toLocaleDateString("en-ZA")}.</p>
         </div>
       </motion.div>
     </div>

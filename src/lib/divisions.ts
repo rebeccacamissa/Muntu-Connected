@@ -14,10 +14,10 @@ export const DIVISIONS: {
   hex: string;
   pattern: "pattern-ndebele" | "pattern-beadwork" | "pattern-kente";
 }[] = [
-  { id: "glow", name: "Glow & Style", industry: "Beauty", blurb: "Braiders, barbers, nail techs, make-up artists and stylists.", accent: "text-div-deep", hex: "#d94f7c", pattern: "pattern-beadwork" },
-  { id: "sound", name: "Sound and Vibe", industry: "Music", blurb: "DJs, live bands, sound engineers, choirs and session players.", accent: "text-div-deep", hex: "#6a4fd8", pattern: "pattern-ndebele" },
-  { id: "craft", name: "Craft & Culinary", industry: "Art & Food", blurb: "Home kitchens, bakers, beadwork, ceramics and pop-up chefs.", accent: "text-div-deep", hex: "#e8902a", pattern: "pattern-kente" },
-  { id: "trades", name: "Trades & Hustle", industry: "Services", blurb: "Plumbers, electricians, tilers, mechanics and handy-hustlers.", accent: "text-div-deep", hex: "#1f9d8f", pattern: "pattern-ndebele" },
+  { id: "glow", name: "Glow & Style", industry: "Beauty", blurb: "Braiders, barbers, nail techs, make-up artists and stylists.", accent: "text-div-deep", hex: "#9a4e2e", pattern: "pattern-beadwork" },
+  { id: "sound", name: "Sound & Vibe", industry: "Music", blurb: "DJs, live bands, sound engineers, choirs and session players.", accent: "text-div-deep", hex: "#25415c", pattern: "pattern-ndebele" },
+  { id: "craft", name: "Craft & Culinary", industry: "Art & Food", blurb: "Home kitchens, bakers, beadwork, ceramics and pop-up chefs.", accent: "text-div-deep", hex: "#cf7627", pattern: "pattern-kente" },
+  { id: "trades", name: "Trades & Hustle", industry: "Services", blurb: "Plumbers, electricians, tilers, mechanics and handy-hustlers.", accent: "text-div-deep", hex: "#59613d", pattern: "pattern-ndebele" },
 ];
 
 export const divisionById = (id: DivisionId) => DIVISIONS.find((d) => d.id === id)!;

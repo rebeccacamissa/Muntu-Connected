@@ -6,6 +6,7 @@ import {
 } from "@/components/icons/MuntuIcons";
 import type { Classification, DivisionId, PowerStatus, BadgeStatus } from "@/lib/types";
 import type { TransitMode } from "@/lib/transport";
+import { T } from "@/components/prefs/PrefsProvider";
 export { ComplianceMeter } from "./ComplianceMeter";
 
 export const MODE_ICONS: Record<TransitMode, ComponentType<IconProps>> = {
@@ -17,10 +18,10 @@ export const MODE_ICONS: Record<TransitMode, ComponentType<IconProps>> = {
 };
 
 export const MODE_COLORS: Record<TransitMode, string> = {
-  myciti: "#1f9d8f",
-  goldenArrow: "#e9b949",
-  train: "#5b44c8",
-  taxi: "#e07a5f",
+  myciti: "#526a58",
+  goldenArrow: "#d19a36",
+  train: "#25415c",
+  taxi: "#c45a2a",
   uber: "#2b2a26",
 };
 
@@ -33,9 +34,9 @@ export const DIVISION_ICONS: Record<DivisionId, ComponentType<IconProps>> = {
 
 /** Each power state has a living micro-animation (#29): pulse, charging, heartbeat. */
 export const POWER_META: Record<PowerStatus, { label: string; Icon: ComponentType<IconProps>; cls: string; anim: string; bg: string }> = {
-  grid: { label: "Grid Active", Icon: GridActiveIcon, cls: "text-teal-deep", anim: "power-grid", bg: "#1f9d8f" },
-  backup: { label: "Backup Power On", Icon: BackupPowerIcon, cls: "text-gold-deep", anim: "power-backup", bg: "#e9b949" },
-  offline: { label: "Offline", Icon: OfflineIcon, cls: "text-coral-deep", anim: "power-offline", bg: "#e07a5f" },
+  grid: { label: "Grid Active", Icon: GridActiveIcon, cls: "text-teal-deep", anim: "power-grid", bg: "#526a58" },
+  backup: { label: "Backup Power On", Icon: BackupPowerIcon, cls: "text-gold-deep", anim: "power-backup", bg: "#d19a36" },
+  offline: { label: "Offline", Icon: OfflineIcon, cls: "text-coral-deep", anim: "power-offline", bg: "#c45a2a" },
 };
 
 function ago(ts: number) {
@@ -48,10 +49,11 @@ function ago(ts: number) {
 
 export function PowerBadge({ status, updatedAt, large }: { status: PowerStatus; updatedAt?: number; large?: boolean }) {
   const m = POWER_META[status];
+  const labelKey = status === "grid" ? "power.grid" : status === "backup" ? "power.backup" : "power.offline";
   return (
     <span className={`badge ${m.cls} ${m.anim} ${large ? "!px-3 !py-1 !text-sm" : ""}`} title={updatedAt ? `Updated ${ago(updatedAt)}` : undefined}>
       <m.Icon size={large ? 18 : 15} color="currentColor" />
-      {m.label}
+      <T k={labelKey} />
       {updatedAt && large && <span className="font-medium opacity-75" suppressHydrationWarning>· {ago(updatedAt)}</span>}
     </span>
   );

@@ -27,7 +27,7 @@ function fmt(ms: number) {
 /** Countdown ring that drains and shifts colour teal -> gold -> coral as time runs out (#40). */
 function CountdownRing({ remaining, total, label }: { remaining: number; total: number; label: string }) {
   const frac = Math.max(0, Math.min(1, remaining / total));
-  const color = remaining < 6 * 36e5 ? "#e07a5f" : remaining < 24 * 36e5 ? "#e9b949" : "#1f9d8f";
+  const color = remaining < 6 * 36e5 ? "#c45a2a" : remaining < 24 * 36e5 ? "#d19a36" : "#526a58";
   const R = 34, C = 2 * Math.PI * R;
   return (
     <div className="relative grid h-24 w-24 shrink-0 place-items-center">
@@ -68,7 +68,7 @@ export function PreorderTracker({ businessId, batch, canReserve }: { businessId:
               <span className={left <= 5 && left > 0 ? "animate-[shake_0.5s_ease-in-out_1s_3] text-coral-deep" : "text-ink-soft"}>{left > 0 ? `Only ${left} left` : "None left"}</span>
             </div>
             <div className="mt-1 h-3 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={batch.limit} aria-valuenow={batch.reserved} aria-label="Batch filled">
-              <motion.div className="h-full rounded-full" style={{ background: "linear-gradient(90deg,#e9b949,#e8902a,#e07a5f)" }} initial={{ width: 0 }} whileInView={{ width: `${pct}%` }} viewport={{ once: true }} transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }} />
+              <motion.div className="h-full rounded-full" style={{ background: "linear-gradient(90deg,#d19a36,#cf7627,#c45a2a)" }} initial={{ width: 0 }} whileInView={{ width: `${pct}%` }} viewport={{ once: true }} transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }} />
             </div>
           </div>
         </div>

@@ -25,7 +25,7 @@ export function FavoriteButton({ businessId, initial }: { businessId: string; in
         start(async () => {
           const next = !fav;
           setFav(next);
-          if (next && ref.current) burst(ref.current, { shape: "petal", count: 14, colors: ["#e0628f", "#e07a5f", "#e9b949"] });
+          if (next && ref.current) burst(ref.current, { shape: "petal", count: 14, colors: ["#9a4e2e", "#c45a2a", "#d19a36"] });
           const r = await toggleFavorite(businessId);
           if (!r.ok) toast({ kind: "error", title: r.error });
           else if (next) toast({ kind: "celebrate", title: "Saved to favourites" });

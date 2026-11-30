@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { LayoutGroup, motion } from "motion/react";
-import { addPreorderBatch, markQuoteResponded, setPowerStatus, updateBookingStatus, updateMobileStudio } from "@/app/actions";
+import { addPreorderBatch, markQuoteResponded, setAvailableToday, setPowerStatus, updateBookingStatus, updateMobileStudio } from "@/app/actions";
 import type { Business, PowerStatus } from "@/lib/types";
 import { POWER_META } from "@/components/directory/Badges";
 import { RideHailIcon } from "@/components/icons/MuntuIcons";
@@ -41,6 +41,26 @@ export function PowerToggle({ current }: { current: PowerStatus }) {
         })}
       </div>
     </LayoutGroup>
+  );
+}
+
+export function AvailabilityToggle({ current }: { current: boolean }) {
+  const [available, setAvailable] = useState(current);
+  const [pending, start] = useTransition();
+  const toast = useToast();
+  return (
+    <button type="button" role="switch" aria-checked={available} disabled={pending}
+      className="chip !gap-3" onClick={() => {
+        const next = !available;
+        setAvailable(next);
+        start(async () => {
+          const result = await setAvailableToday(next);
+          if (!result.ok) setAvailable(!next);
+          toast(result.ok ? { kind: "success", title: result.message ?? "Availability updated." } : { kind: "error", title: result.error });
+        });
+      }}>
+      Available today <span aria-hidden className="switch" data-on={available} />
+    </button>
   );
 }
 

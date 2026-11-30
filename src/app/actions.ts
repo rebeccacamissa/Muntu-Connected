@@ -100,6 +100,17 @@ export async function setPowerStatus(status: PowerStatus): Promise<ActionResult>
   return { ok: true };
 }
 
+export async function setAvailableToday(available: boolean): Promise<ActionResult> {
+  const user = await ownBusiness();
+  if (!user) return fail("Business account required.");
+  await mutate((db) => {
+    const business = db.businesses.find((item) => item.id === user.businessId);
+    if (business) business.availableToday = Boolean(available);
+  });
+  refresh();
+  return { ok: true, message: available ? "Marked available today." : "Availability cleared." };
+}
+
 export async function updateMobileStudio(cfg: { enabled: boolean; baseFee: number; perKm: number; freeKm: number; maxKm: number }): Promise<ActionResult> {
   const user = await ownBusiness();
   if (!user) return fail("Business account required.");

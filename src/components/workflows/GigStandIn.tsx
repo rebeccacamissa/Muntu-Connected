@@ -82,7 +82,7 @@ export function GigStandInButton({ defaultArea = "cbd" }: { defaultArea?: string
             </div>
           ) : (
             <form action={submit} className="grid gap-3 sm:grid-cols-2">
-              <p className="text-sm text-ink-soft sm:col-span-2">Act dropped out? Send an urgent alert to every Sound and Vibe artist on Muntu Connected.</p>
+              <p className="text-sm text-ink-soft sm:col-span-2">Act dropped out? Send an urgent alert to every Sound and Vibe artist on Muntu Connect.</p>
               <label className="sm:col-span-2"><span className="label">Venue</span><input name="venue" required className="field" placeholder="e.g. Kwa-Sipho Lounge" /></label>
               <label><span className="label">Area</span>
                 <select name="area" className="field" defaultValue={defaultArea}>{AREAS.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</select>

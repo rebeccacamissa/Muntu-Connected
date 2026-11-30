@@ -34,7 +34,7 @@ export function ComplianceMeter({ c, compact, celebrate = false }: { c: Complian
             {i < c.done && (
               <motion.span
                 className="absolute inset-0 origin-left rounded-full"
-                style={{ background: c.met ? "linear-gradient(90deg,#1f9d8f,#8fbf3f)" : "linear-gradient(90deg,#5b44c8,#e0628f)" }}
+                style={{ background: c.met ? "linear-gradient(90deg,#526a58,#8d9458)" : "linear-gradient(90deg,#25415c,#9a4e2e)" }}
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: inView ? 1 : 0 }}
                 transition={{ delay: 0.15 + i * 0.14, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}

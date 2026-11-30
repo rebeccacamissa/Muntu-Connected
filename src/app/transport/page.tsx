@@ -1,10 +1,11 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { RouteDirector } from "@/components/workflows/RouteDirector";
+import { TransportRoutePanel } from "@/components/workflows/TransportRoutePanel";
 import { MODE_COLORS, MODE_ICONS } from "@/components/directory/Badges";
 import { MODE_META, type TransitMode } from "@/lib/transport";
 import { AnimatedPage } from "@/components/fx/AnimatedPage";
 import { Reveal, Stagger, StaggerItem } from "@/components/fx/Motion";
-import { FloatingFlora } from "@/components/fx/Art";
+import { T } from "@/components/prefs/PrefsProvider";
 
 export const metadata: Metadata = { title: "Getting There" };
 
@@ -12,10 +13,10 @@ export default function TransportPage() {
   return (
     <AnimatedPage>
       <div className="space-y-8">
-        <header className="relative -mx-4 overflow-hidden px-4 py-10 text-white sm:rounded-[2.5rem] sm:px-10 clip-angle-b" style={{ background: "linear-gradient(135deg,#1f9d8f,#2fb2c4 45%,#5b44c8)" }}>
-          <FloatingFlora />
+        <header className="editorial-banner relative -mx-4 overflow-hidden px-4 py-10 sm:rounded-xl sm:px-10">
+          <div aria-hidden className="pattern-kente absolute inset-y-0 right-0 w-2/5 opacity-10" style={{ backgroundColor: "var(--gold)" }} />
           <div className="relative">
-            <Reveal><h1 className="font-display text-4xl font-extrabold sm:text-6xl">Getting There</h1></Reveal>
+            <Reveal><h1 className="font-display text-4xl font-semibold sm:text-6xl"><T k="transport.title" /></h1></Reveal>
             <Reveal delay={0.1}>
               <p className="mt-3 max-w-2xl text-white/90">
                 Compare MyCiTi, Golden Arrow, Metrorail, minibus taxis and Uber between Cape Town areas, with rough fares and travel times.
@@ -23,7 +24,7 @@ export default function TransportPage() {
             </Reveal>
           </div>
         </header>
-        <Reveal><RouteDirector /></Reveal>
+        <Reveal><Suspense fallback={<div className="card h-40 animate-pulse" aria-label="Loading route planner" />}><TransportRoutePanel /></Suspense></Reveal>
         <Stagger as="ul" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {(Object.keys(MODE_META) as TransitMode[]).map((m) => {
             const I = MODE_ICONS[m];

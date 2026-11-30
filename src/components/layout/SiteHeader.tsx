@@ -46,18 +46,18 @@ export function SiteHeader({ user, unread }: { user: HeaderUser; unread: number 
           initial={{ y: -40, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ type: "spring", stiffness: 220, damping: 24 }}
-          className={`pointer-events-auto relative mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-sandstone/40 bg-canvas/80 px-3 backdrop-blur-xl transition-[padding,box-shadow] duration-500 sm:px-8 ${scrolled ? "py-2 shadow-[0_18px_40px_-18px_rgb(105_117_122/0.55)]" : "py-3 shadow-lg"}`}
+          className={`site-header-editorial pointer-events-auto relative mx-auto flex max-w-6xl items-center justify-between gap-3 border border-sandstone/65 bg-canvas/95 px-3 backdrop-blur-xl transition-[padding,box-shadow] duration-500 sm:px-8 ${scrolled ? "py-2" : "py-3"}`}
         >
           <div className="flex items-center gap-2">
             <button type="button" className="chip !px-2 lg:hidden" aria-expanded={drawer} aria-controls="mobile-drawer" onClick={() => setDrawer(true)}>
               <MenuIcon title="Open menu" />
             </button>
             <Link href="/" className="group flex items-center gap-2 text-ink" transitionTypes={["nav-back"]}>
-              <motion.span whileHover={{ rotate: -14, scale: 1.12 }} transition={{ type: "spring", stiffness: 400, damping: 12 }} className="text-protea">
+              <motion.span whileHover={{ rotate: -14, scale: 1.12 }} transition={{ type: "spring", stiffness: 400, damping: 12 }} className="text-protea-deep">
                 <LogoMark size={32} />
               </motion.span>
               <span className="font-display text-lg font-extrabold leading-none tracking-tight sm:text-xl">
-                Muntu<span className="hidden text-fynbos-deep min-[430px]:inline"> Connected</span>
+                Muntu<span className="hidden text-fynbos-deep min-[430px]:inline"> Connect</span>
               </span>
             </Link>
           </div>
@@ -99,7 +99,7 @@ function NavPills({ path }: { path: string }) {
   const activeHref = NAV.find((n) => isActive(path, n.href))?.href ?? null;
   const target = hovered ?? activeHref;
   return (
-    <nav aria-label="Main" className="hidden items-center gap-1 rounded-full bg-sandstone/10 p-1 text-sm font-semibold lg:flex" onMouseLeave={() => setHovered(null)}>
+    <nav aria-label="Main" className="hidden items-center gap-1 rounded-full bg-sandstone/20 p-1 text-sm font-semibold lg:flex" onMouseLeave={() => setHovered(null)}>
       {NAV.map((n) => {
         const active = activeHref === n.href;
         return (
@@ -109,7 +109,7 @@ function NavPills({ path }: { path: string }) {
             {active && <motion.span layoutId="nav-active" className="absolute inset-0 rounded-full bg-raised shadow-sm" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
             <span className="relative">{t(n.k)}</span>
             {target === n.href && (
-              <motion.span layoutId="nav-underline" className="absolute inset-x-4 bottom-1 h-[2.5px] rounded-full" style={{ background: "linear-gradient(90deg,#b37478,#c8b08b,#707849)" }} transition={{ type: "spring", stiffness: 520, damping: 26, mass: 0.7 }} />
+              <motion.span layoutId="nav-underline" className="absolute inset-x-4 bottom-1 h-[2px] rounded-full bg-protea-solid" transition={{ type: "spring", stiffness: 520, damping: 26, mass: 0.7 }} />
             )}
           </Link>
         );
@@ -122,7 +122,7 @@ function NavPills({ path }: { path: string }) {
 function IslandProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
-  return <motion.div aria-hidden className="absolute inset-x-8 bottom-0 h-[2px] origin-left rounded-full" style={{ scaleX, background: "linear-gradient(90deg,#b37478,#c8b08b,#707849,#69757a)" }} />;
+  return <motion.div aria-hidden className="absolute inset-x-8 bottom-0 h-[2px] origin-left rounded-full bg-protea-solid" style={{ scaleX }} />;
 }
 
 function UnreadBadge({ n }: { n: number }) {
@@ -163,14 +163,14 @@ function MobileDrawer({ open, onClose, signedIn, path }: { open: boolean; onClos
           <motion.nav
             id="mobile-drawer"
             aria-label="Mobile"
-            className="absolute inset-y-3 left-3 flex w-[82%] max-w-xs flex-col gap-1 overflow-y-auto rounded-[2rem] bg-raised p-5 shadow-2xl"
+            className="mobile-drawer-editorial absolute inset-y-3 left-3 flex w-[82%] max-w-xs flex-col gap-1 overflow-y-auto bg-raised p-5 shadow-2xl"
             initial={{ x: "-110%" }}
             animate={{ x: 0 }}
             exit={{ x: "-110%" }}
             transition={{ type: "spring", stiffness: 320, damping: 32 }}
           >
             <div className="mb-4 flex items-center justify-between">
-              <span className="font-display text-xl font-extrabold text-gradient">Muntu Connected</span>
+              <span className="font-display text-xl font-extrabold text-gradient">Muntu Connect</span>
               <button type="button" onClick={onClose} className="grid h-9 w-9 place-items-center rounded-full border border-line"><CloseIcon size={18} title="Close menu" /></button>
             </div>
             <div className="geo-rule mb-4 rounded-full" aria-hidden />
@@ -199,11 +199,11 @@ function MobileDrawer({ open, onClose, signedIn, path }: { open: boolean; onClos
 function BottomTabs({ path, user, unread }: { path: string; user: HeaderUser; unread: number }) {
   const t = useT();
   const tabs = [
-    { href: "/", label: t("nav.home"), Icon: HomeIcon, color: "#b37478" },
-    { href: "/directory", label: t("nav.directory"), Icon: SearchIcon, color: "#707849" },
-    { href: "/outreach", label: t("nav.outreach").split(" ").at(-1)!, Icon: UsersIcon, color: "#b37478" },
-    { href: "/transport", label: t("nav.transport").split(" ")[0], Icon: MyCiTiIcon, color: "#69757a" },
-    { href: user?.dashboard ?? "/auth", label: user ? t("nav.me") : t("action.login"), Icon: BellIcon, color: "#8a6f40", badge: unread, me: true },
+    { href: "/", label: t("nav.home"), Icon: HomeIcon, color: "#723d25" },
+    { href: "/directory", label: t("nav.directory"), Icon: SearchIcon, color: "#59613d" },
+    { href: "/outreach", label: t("nav.outreach").split(" ").at(-1)!, Icon: UsersIcon, color: "#9a4e2e" },
+    { href: "/transport", label: t("nav.transport").split(" ")[0], Icon: MyCiTiIcon, color: "#63544a" },
+    { href: user?.dashboard ?? "/auth", label: user ? t("nav.me") : t("action.login"), Icon: BellIcon, color: "#765b2f", badge: unread, me: true },
   ];
   return (
     <nav aria-label="Quick" style={{ viewTransitionName: "bottom-tabs" }} className="fixed inset-x-3 bottom-3 z-50 rounded-full border border-sandstone/40 bg-canvas/85 p-1.5 shadow-[0_12px_40px_-12px_rgb(105_117_122/0.6)] backdrop-blur-xl md:hidden">

@@ -7,7 +7,7 @@ import { complianceFor } from "@/lib/compliance";
 import { divisionById } from "@/lib/divisions";
 import { ClassificationBadge, ComplianceMeter, DIVISION_ICONS, PowerBadge } from "@/components/directory/Badges";
 import { DashboardHeader, NotificationList, Panel, Stat, StatusPill } from "@/components/dashboard/Shell";
-import { BookingActions, MobileStudioSettings, NewBatchForm, PowerToggle, QuoteRespondedButton } from "@/components/business/BusinessControls";
+import { AvailabilityToggle, BookingActions, MobileStudioSettings, NewBatchForm, PowerToggle, QuoteRespondedButton } from "@/components/business/BusinessControls";
 import { GigAlertLog, GigStandInButton } from "@/components/workflows/GigStandIn";
 import { EmptyState } from "@/components/fx/Art";
 import { Reveal, Stagger, StaggerItem } from "@/components/fx/Motion";
@@ -63,6 +63,7 @@ async function BusinessDashboardContent() {
         <Panel className="md:col-span-4" title="Real-time power availability" icon={<GridActiveIcon size={20} color="currentColor" className="text-teal-deep" />}>
           <p className="mb-3 text-sm text-ink-soft">Customers see this badge on your card instantly. Update it when load-shedding starts or ends.</p>
           <PowerToggle current={b.power} />
+          <div className="mt-4"><AvailabilityToggle current={Boolean(b.availableToday)} /></div>
         </Panel>
 
         <Panel className="md:col-span-2" tone="sky" title="Quote requests" icon={<CalculatorIcon size={20} className="text-teal-deep" />}>
@@ -117,7 +118,7 @@ async function BusinessDashboardContent() {
               {b.batches!.map((x) => (
                 <StaggerItem as="li" key={x.id} className="rounded-2xl bg-raised p-4 text-sm shadow-sm">
                   <div className="flex flex-wrap justify-between gap-2"><strong>{x.title}</strong><span className="text-ink-soft">{x.reserved}/{x.limit} · closes {new Date(x.closesAt).toLocaleString("en-ZA", { dateStyle: "medium", timeStyle: "short" })}</span></div>
-                  <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-line"><div className="grow-x h-full rounded-full" style={{ width: `${Math.round((x.reserved / x.limit) * 100)}%`, background: "linear-gradient(90deg,#e9b949,#e8902a,#e07a5f)" }} /></div>
+                  <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-line"><div className="grow-x h-full rounded-full" style={{ width: `${Math.round((x.reserved / x.limit) * 100)}%`, background: "linear-gradient(90deg,#d19a36,#cf7627,#c45a2a)" }} /></div>
                   <ul className="mt-2 flex flex-wrap gap-2 text-xs">
                     {x.pickupSlots.map((s) => <li key={s.id} className="pill pill-gold">{s.label}: {s.booked}/{s.capacity}</li>)}
                   </ul>

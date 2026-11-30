@@ -26,7 +26,7 @@ function RouteMap({ from, to, mode }: { from: string; to: string; mode: keyof ty
   const mx = (x1 + x2) / 2 - (y2 - y1) * 0.25, my = (y1 + y2) / 2 + (x2 - x1) * 0.25;
   const d = `M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`;
   const color = MODE_COLORS[mode];
-  const ends: [number, number, string][] = [[x1, y1, "#e0628f"], [x2, y2, "#5b44c8"]];
+  const ends: [number, number, string][] = [[x1, y1, "#9a4e2e"], [x2, y2, "#25415c"]];
   return (
     <div className="ld-hide overflow-hidden rounded-2xl border border-line">
       <CapeTownBase className="h-56 w-full">

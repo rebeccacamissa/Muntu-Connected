@@ -8,8 +8,8 @@
 export async function sendVerificationEmail(to: string, name: string, code: string): Promise<{ delivered: boolean; devCode?: string }> {
   const key = process.env.RESEND_API_KEY;
   const from = process.env.MAIL_FROM;
-  const subject = "Your Muntu Connected verification code";
-  const text = `Sawubona ${name},\n\nYour Muntu Connected verification code is ${code}.\nIt expires in 15 minutes. If you didn't sign up, ignore this email.\n`;
+  const subject = "Your Muntu Connect verification code";
+  const text = `Sawubona ${name},\n\nYour Muntu Connect verification code is ${code}.\nIt expires in 15 minutes. If you didn't sign up, ignore this email.\n`;
 
   if (key && from) {
     const res = await fetch("https://api.resend.com/emails", {

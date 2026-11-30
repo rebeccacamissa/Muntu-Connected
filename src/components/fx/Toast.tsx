@@ -9,11 +9,11 @@ export type ToastKind = "success" | "error" | "info" | "gig" | "celebrate";
 interface Toast { id: number; kind: ToastKind; title: string; body?: string }
 
 const KIND: Record<ToastKind, { bg: string; Icon: typeof CheckIcon }> = {
-  success: { bg: "linear-gradient(135deg,#1f9d8f,#5a6236)", Icon: CheckIcon },
-  error: { bg: "linear-gradient(135deg,#e07a5f,#b8335f)", Icon: CloseIcon },
-  info: { bg: "linear-gradient(135deg,#5b44c8,#2fb2c4)", Icon: BellIcon },
-  gig: { bg: "linear-gradient(135deg,#5236c0,#e0628f)", Icon: MegaphoneIcon },
-  celebrate: { bg: "linear-gradient(135deg,#e9b949,#e07a5f)", Icon: SparkIcon },
+  success: { bg: "linear-gradient(135deg,#46502f,#59613d)", Icon: CheckIcon },
+  error: { bg: "linear-gradient(135deg,#813717,#b04f23)", Icon: CloseIcon },
+  info: { bg: "linear-gradient(135deg,#20384f,#526a58)", Icon: BellIcon },
+  gig: { bg: "linear-gradient(135deg,#20384f,#723d25)", Icon: MegaphoneIcon },
+  celebrate: { bg: "linear-gradient(135deg,#765b2f,#cf7627)", Icon: SparkIcon },
 };
 
 const ToastCtx = createContext<(t: Omit<Toast, "id">) => void>(() => {});

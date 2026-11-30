@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { MotionConfig } from "motion/react";
-import { STRINGS, isLang, type Lang, type StringKey } from "@/lib/i18n";
+import { EXTRA_STRINGS, STRINGS, isLang, type Lang, type StringKey } from "@/lib/i18n";
 
 /**
  * Client display preferences, persisted in localStorage and mirrored onto
@@ -117,7 +117,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
 /** Translate an interface string into the chosen language (falls back to English). */
 export function useT() {
   const { prefs } = usePrefs();
-  return (k: StringKey) => STRINGS[prefs.lang]?.[k] ?? STRINGS.en[k];
+  return (k: StringKey) => EXTRA_STRINGS[prefs.lang]?.[k as keyof typeof EXTRA_STRINGS.en] ?? STRINGS[prefs.lang]?.[k as keyof typeof STRINGS.en] ?? EXTRA_STRINGS.en[k as keyof typeof EXTRA_STRINGS.en] ?? STRINGS.en[k as keyof typeof STRINGS.en];
 }
 
 /** Server-component friendly translated text. */

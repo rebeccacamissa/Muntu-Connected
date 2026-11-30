@@ -7,14 +7,26 @@ import { complianceFor, minutesAgo } from "@/lib/compliance";
 import { ComplianceMeter } from "@/components/directory/Badges";
 import { OutreachCard, ShareStoryButton } from "@/components/outreach/OutreachClient";
 import { CountUp, Reveal, Stagger, StaggerItem } from "@/components/fx/Motion";
-import { EmptyState, FloatingFlora } from "@/components/fx/Art";
+import { EmptyState } from "@/components/fx/Art";
 import { CheckIcon, SponsorCrestIcon } from "@/components/icons/MuntuIcons";
+import { T } from "@/components/prefs/PrefsProvider";
 
 export const metadata: Metadata = { title: "Community Outreach" };
 
 async function OutreachPageContent() {
   await connection();
-  const [db, user] = await Promise.all([read(), getCurrentUser()]);
+  const [dbResult, userResult] = await Promise.allSettled([read(), getCurrentUser()]);
+  if (dbResult.status === "rejected") {
+    return (
+      <section className="card mx-auto max-w-2xl p-8 text-center" role="alert">
+        <h1 className="display-heading text-3xl">The outreach board is temporarily unavailable</h1>
+        <p className="mt-2 text-sm text-ink-soft">Your story and sponsorship records have not been changed. Try loading the board again.</p>
+        <a href="/outreach" className="btn btn-primary mt-5">Retry</a>
+      </section>
+    );
+  }
+  const db = dbResult.value;
+  const user = userResult.status === "fulfilled" ? userResult.value : null;
   const myBiz = user?.businessId ? db.businesses.find((b) => b.id === user.businessId) : undefined;
   const compliance = myBiz ? complianceFor(myBiz, db.outreach) : null;
   const recent = minutesAgo(30);
@@ -33,20 +45,20 @@ async function OutreachPageContent() {
 
   return (
     <div className="space-y-10">
-      <header className="relative -mx-4 overflow-hidden px-4 py-10 text-white sm:rounded-[2.5rem] sm:px-10 clip-angle-b" style={{ background: "linear-gradient(135deg,#e07a5f,#e0628f 45%,#5b44c8)" }}>
-        <FloatingFlora />
+      <header className="editorial-banner relative -mx-4 overflow-hidden px-4 py-10 sm:rounded-xl sm:px-10">
+        <div aria-hidden className="pattern-kente absolute inset-y-0 right-0 w-2/5 opacity-10" style={{ backgroundColor: "var(--gold)" }} />
         <div className="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
           <div>
-            <Reveal><h1 className="font-display text-4xl font-extrabold sm:text-6xl">Community Outreach</h1></Reveal>
+            <Reveal><h1 className="font-display text-4xl font-semibold sm:text-6xl"><T k="outreach.title" /></h1></Reveal>
             <Reveal delay={0.1}>
-              <p className="mt-3 max-w-2xl text-white/90">
+              <p className="mt-3 max-w-2xl text-white/80">
                 Real people, real milestones. Post a story asking for a sponsored service, and Cape Town&apos;s mainstream businesses step in as part of their monthly community commitment.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
               <div className="mt-5 flex gap-6">
-                <p><span className="block font-display text-4xl font-extrabold"><CountUp value={board.filter((o) => o.status === "open").length} /></span><span className="text-xs font-bold uppercase tracking-widest text-white/80">Open requests</span></p>
-                <p><span className="block font-display text-4xl font-extrabold"><CountUp value={db.outreach.filter((o) => o.status === "sponsored").length} /></span><span className="text-xs font-bold uppercase tracking-widest text-white/80">Sponsored</span></p>
+                <p><span className="block font-display text-4xl font-semibold"><CountUp value={board.filter((o) => o.status === "open").length} /></span><span className="text-xs font-bold uppercase tracking-widest text-white/80">Open requests</span></p>
+                <p><span className="block font-display text-4xl font-semibold"><CountUp value={db.outreach.filter((o) => o.status === "sponsored").length} /></span><span className="text-xs font-bold uppercase tracking-widest text-white/80">Sponsored</span></p>
               </div>
             </Reveal>
           </div>

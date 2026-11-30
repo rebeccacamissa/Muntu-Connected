@@ -24,7 +24,7 @@ export function KineticHeadline() {
 
   return (
     <motion.h1 key={prefs.lang} lang={prefs.lang} variants={line} initial="hidden" animate="show" aria-label={text}
-      className="display-heading text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-7xl">
+      className="display-heading text-[2.8rem] font-semibold leading-[0.94] sm:text-7xl lg:text-8xl">
       {clauses.map((clause, ci) => (
         <span key={ci} className="block" aria-hidden>
           {clause.split(/\s+/).filter(Boolean).map((w, wi) => (
@@ -40,13 +40,13 @@ export function KineticHeadline() {
   );
 }
 
-/** Slow-drifting blurred light in the four Fynbos colours (hidden in Low Data Mode). */
+/** A soft, warm light wash behind the hero (hidden in Low Data Mode). */
 export function HeroBackdrop() {
   const blobs = [
-    { c: "#b37478", x: "8%", y: "6%", s: 420, d: 18 },
-    { c: "#c8b08b", x: "62%", y: "-4%", s: 380, d: 22 },
-    { c: "#707849", x: "72%", y: "48%", s: 360, d: 20 },
-    { c: "#69757a", x: "18%", y: "56%", s: 300, d: 26 },
+    { c: "#d4be99", x: "8%", y: "6%", s: 420, d: 18 },
+    { c: "#cf7627", x: "62%", y: "-4%", s: 380, d: 22 },
+    { c: "#59613d", x: "72%", y: "48%", s: 360, d: 20 },
+    { c: "#9a4e2e", x: "18%", y: "56%", s: 300, d: 26 },
   ];
   return (
     <div aria-hidden className="ld-hide pointer-events-none absolute -top-40 bottom-0 left-1/2 w-screen -translate-x-1/2 overflow-hidden">
@@ -68,12 +68,12 @@ export function HeroCopy() {
   const t = useT();
   return (
     <div className="relative mx-auto max-w-4xl text-center">
-      <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 rounded-full border border-sandstone/50 bg-raised/70 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-granite-deep backdrop-blur">
-        <span className="relative flex h-2 w-2"><span className="absolute inset-0 animate-ping rounded-full bg-fynbos" /><span className="relative h-2 w-2 rounded-full bg-fynbos" /></span>
+      <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 border-y border-sandstone/70 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.22em] text-granite-deep">
+        <span className="relative flex h-2 w-2"><span className="absolute inset-0 animate-ping rounded-full bg-protea" /><span className="relative h-2 w-2 rounded-full bg-protea" /></span>
         Cape Town · Kaapstad · iKapa
       </motion.p>
       <div className="mt-6"><KineticHeadline /></div>
-      <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75, duration: 0.6 }} className="mx-auto mt-6 max-w-2xl text-lg text-ink-soft">
+      <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75, duration: 0.6 }} className="mx-auto mt-6 max-w-2xl text-base leading-7 text-ink-soft sm:text-lg">
         {t("hero.sub")}
       </motion.p>
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.6 }} className="mt-8 flex flex-wrap justify-center gap-3">

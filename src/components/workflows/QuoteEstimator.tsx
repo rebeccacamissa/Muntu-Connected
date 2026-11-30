@@ -38,7 +38,7 @@ export function QuoteEstimator({ businessId, businessName, whatsapp, steps, trav
     });
 
   return (
-    <section data-division="trades" className="card overflow-hidden" aria-labelledby="qe-title">
+    <section id="quote-estimator" data-division="trades" className="card overflow-hidden" aria-labelledby="qe-title">
       <div className="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-teal to-indigo px-5 py-4 text-white">
         <h3 id="qe-title" className="flex items-center gap-2 text-lg font-extrabold"><CalculatorIcon size={22} /> Instant job scope & quote</h3>
         {/* Running total animates as options change */}
@@ -119,7 +119,7 @@ export function QuoteEstimator({ businessId, businessName, whatsapp, steps, trav
                   }}>
                     Send quote request
                   </button>
-                  <a className="btn btn-ghost" target="_blank" rel="noopener noreferrer" href={waLink(whatsapp, `Hi ${businessName}, Muntu Connected estimated R${low}-R${high} for:\n- ${summary.join("\n- ")}\nCan you confirm?`)}>
+                  <a className="btn btn-ghost" target="_blank" rel="noopener noreferrer" href={waLink(whatsapp, `Hi ${businessName}, Muntu Connect estimated R${low}-R${high} for:\n- ${summary.join("\n- ")}\nCan you confirm?`)}>
                     <WhatsAppLinkIcon size={18} /> Ask on WhatsApp
                   </a>
                 </div>

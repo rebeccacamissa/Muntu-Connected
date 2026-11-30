@@ -54,7 +54,7 @@ const PEBBLE = "M12 2.6c4.4-.1 8.3 2.6 9 6.6.8 4.4-1.6 9.6-6.2 11.6-4.3 1.9-9.6.
 
 /* ---------------------------------------------------------------- Power */
 
-export function GridActiveIcon({ color = "#707849", ...p }: IconProps) {
+export function GridActiveIcon({ color = "#59613d", ...p }: IconProps) {
   return (
     <Icon color={color} {...p}>
       <path d={PEBBLE} fill={color} fillOpacity={0.14} />
@@ -401,6 +401,17 @@ export function ArrowRightIcon(p: IconProps) {
   return (
     <Icon {...p}>
       <path d="M4 12h15M14 7l5 5-5 5" strokeWidth={1.8} />
+    </Icon>
+  );
+}
+
+export function ShareIcon(p: IconProps) {
+  return (
+    <Icon {...p}>
+      <circle cx="18" cy="5" r="2.5" />
+      <circle cx="6" cy="12" r="2.5" />
+      <circle cx="18" cy="19" r="2.5" />
+      <path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5" />
     </Icon>
   );
 }

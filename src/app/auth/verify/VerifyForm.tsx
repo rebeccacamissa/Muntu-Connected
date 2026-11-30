@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { resendCode, verifyEmail, type AuthState } from "../actions";
 import { MailIcon } from "@/components/icons/MuntuIcons";
 
-const ACCENTS = ["#b37478", "#c8b08b", "#707849", "#69757a", "#b37478", "#707849"];
+const ACCENTS = ["#9a4e2e", "#d4be99", "#59613d", "#63544a", "#9a4e2e", "#59613d"];
 
 /**
  * Six pill cells. Each digit pops in; when all six are filled the cells spring

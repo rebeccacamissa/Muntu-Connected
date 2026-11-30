@@ -138,6 +138,7 @@ export function LowDataToggle() {
         <span className="sr-only xl:hidden">{t("action.lowData")}</span>
         <span aria-hidden className="switch" data-on={prefs.lowData} />
       </button>
+      {prefs.lowData && <span className="hidden text-[10px] font-semibold text-fynbos-deep 2xl:inline" role="status">Visual downloads paused</span>}
     </div>
   );
 }

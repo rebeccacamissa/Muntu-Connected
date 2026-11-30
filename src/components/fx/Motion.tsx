@@ -132,7 +132,7 @@ export function ScrollProgress() {
     <motion.div
       aria-hidden
       className="absolute inset-x-0 bottom-0 h-[3px] origin-left"
-      style={{ scaleX, background: "linear-gradient(90deg,#e07a5f,#e0628f,#5b44c8,#1f9d8f,#e9b949)" }}
+      style={{ scaleX, background: "linear-gradient(90deg,#9a4e2e,#d19a36,#59613d,#25415c)" }}
     />
   );
 }

@@ -188,12 +188,30 @@ const outreach: OutreachRequest[] = [
     milestone: "Safe home", division: "trades", area: "gugulethu", neededBy: new Date(now + 5 * D).toISOString().slice(0, 10),
     status: "sponsored", sponsorBusinessId: "b-volt-solutions", sponsoredAt: now - 3 * D, createdAt: now - 10 * D,
   },
+  {
+    id: "o-youth-dj-workshop", authorName: "Lunga P.", title: "A first DJ controller for the Langa youth workshop",
+    story: "Our Saturday youth group has a safe room and volunteer mentors, but the controller we share has stopped working. A local sound provider could sponsor one beginner workshop and let 12 young people try mixing for the first time.",
+    milestone: "Youth skills workshop", division: "sound", area: "langa", neededBy: new Date(now + 18 * D).toISOString().slice(0, 10),
+    status: "open", createdAt: now - 3 * D,
+  },
+  {
+    id: "o-kitchen-drive", authorName: "Sister Grace", title: "A Sunday community kitchen drive in Philippi",
+    story: "Our volunteer kitchen is preparing a shared Sunday lunch for older neighbours and families. We are looking for one catering partner to help with a hot meal and a short food-safety session for the volunteer team.",
+    milestone: "Community kitchen", division: "craft", area: "philippi", neededBy: new Date(now + 10 * D).toISOString().slice(0, 10),
+    status: "open", createdAt: now - D,
+  },
 ];
 
 export function buildSeed(): DB {
   return {
     users: [],
-    businesses: structuredClone(businesses),
+    businesses: structuredClone(businesses).map((business, index, list) => ({
+      ...business,
+      availableToday: index % 2 === 0,
+      backupSpec: business.power === "backup" ? "Inverter backup; capacity available on request" : undefined,
+      vouchedBy: list.filter((peer) => peer.id !== business.id && peer.badgeStatus === "approved").slice(index % 3, (index % 3) + 2).map((peer) => peer.id),
+      hours: business.division === "craft" ? ["Sunday 07:00-11:00 pickup", "Pre-order required"] : business.division === "trades" ? ["Monday-Saturday 08:00-17:00", "Emergency slots by arrangement"] : ["Tuesday-Saturday 09:00-18:00", "Bookings recommended"],
+    })),
     outreach: structuredClone(outreach),
     bookings: [],
     quotes: [],

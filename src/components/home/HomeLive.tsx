@@ -33,10 +33,10 @@ export async function DivisionReelSection() {
 export async function LiveCounters() {
   const db = await read();
   const stats = [
-    { label: "Businesses listed", value: db.businesses.filter((b) => b.badgeStatus !== "rejected").length, color: "#b37478" },
-    { label: "Working right now", value: db.businesses.filter((b) => b.power !== "offline").length, color: "#707849" },
-    { label: "Sponsorships made", value: db.outreach.filter((o) => o.status === "sponsored").length, color: "#69757a" },
-    { label: "Solopreneurs", value: db.businesses.filter((b) => b.classification === "informal").length, color: "#8a6f40" },
+    { label: "Businesses listed", value: db.businesses.filter((b) => b.badgeStatus !== "rejected").length, color: "#723d25" },
+    { label: "Working right now", value: db.businesses.filter((b) => b.power !== "offline").length, color: "#59613d" },
+    { label: "Sponsorships made", value: db.outreach.filter((o) => o.status === "sponsored").length, color: "#25415c" },
+    { label: "Solopreneurs", value: db.businesses.filter((b) => b.classification === "informal").length, color: "#8a632c" },
   ];
   return (
     <div className="mx-auto grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-4">
@@ -62,9 +62,9 @@ export async function ActivityTicker() {
   }
   for (const o of db.outreach.filter((x) => x.status === "sponsored").slice(0, 3)) {
     const s = db.businesses.find((b) => b.id === o.sponsorBusinessId);
-    if (s) items.push({ text: `${s.name} sponsored "${o.title}"`, color: "#5b44c8", Icon: SponsorCrestIcon });
+    if (s) items.push({ text: `${s.name} sponsored "${o.title}"`, color: "#25415c", Icon: SponsorCrestIcon });
   }
-  for (const o of db.outreach.filter((x) => x.status === "open").slice(0, 2)) items.push({ text: `New outreach request: ${o.title}`, color: "#e07a5f", Icon: MegaphoneIcon });
+  for (const o of db.outreach.filter((x) => x.status === "open").slice(0, 2)) items.push({ text: `New outreach request: ${o.title}`, color: "#c45a2a", Icon: MegaphoneIcon });
   for (const b of db.businesses.filter((x) => x.batches?.length).slice(0, 2)) items.push({ text: `${b.name} opened pre-orders`, color: "#e8902a", Icon: PackageIcon });
 
   const row = items.map((it, i) => (
@@ -92,9 +92,10 @@ export async function OpenNowStrip() {
         const I = DIVISION_ICONS[b.division];
         return (
           <Reveal key={b.id} delay={i * 0.05} className="shrink-0 snap-start">
-            <Link href={`/directory/${b.id}`} transitionTypes={["nav-forward"]} data-division={b.division} className="card card-interactive group flex w-60 items-center gap-3 p-3">
-              <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-div-solid text-white">
-                <I size={26} />
+            <Link href={`/directory/${b.id}`} transitionTypes={["nav-forward"]} data-division={b.division} className="open-now-card card card-interactive group flex w-60 items-center gap-3 p-3">
+              <span className="open-now-photo relative grid h-12 w-12 shrink-0 place-items-center bg-div-solid text-white">
+                <span data-division={b.division} className="portfolio-photo absolute inset-0" />
+                <I className="relative z-10 drop-shadow" size={26} />
                 <span className="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full border-2 border-raised" style={{ background: POWER_META[b.power].bg }}>
                   <span className="absolute inset-0 animate-ping rounded-full" style={{ background: POWER_META[b.power].bg }} />
                 </span>
@@ -120,10 +121,10 @@ export async function Spotlight() {
   const c = complianceFor(b, db.outreach);
   return (
     <Reveal>
-      <article data-division={b.division} className="card overflow-hidden lg:grid lg:grid-cols-[1.1fr_1fr]">
+      <article data-division={b.division} className="spotlight-editorial card overflow-hidden lg:grid lg:grid-cols-[1.1fr_1fr]">
         <div className="relative">
           <DivisionBand b={b} fill />
-          <span className="absolute left-4 top-4 rotate-[-4deg] rounded-xl bg-gold px-3 py-1 font-display text-sm font-extrabold text-[#2b2000] shadow-lg">Business of the Week</span>
+          <span className="stamp-label absolute left-4 top-4 rotate-[-4deg] bg-gold px-3 py-1 font-display text-sm font-extrabold text-[#2b2000] shadow-lg">Business of the Week</span>
         </div>
         <div className="space-y-3 p-6">
           <p className="text-xs font-bold uppercase tracking-widest text-div-deep">{div.name} · {areaById(b.area)?.name}</p>
@@ -132,7 +133,7 @@ export async function Spotlight() {
           <p className="text-ink-soft">{b.bio.split("\n")[0]}</p>
           <div className="flex flex-wrap gap-2"><PowerBadge status={b.power} />{c && <span className="badge text-indigo-deep"><SponsorCrestIcon size={14} /> {c.done}/{c.quota} sponsorships</span>}</div>
           <div className="flex gap-2 pt-2">
-            <WhatsAppButton number={b.whatsapp} text={`Hi ${b.name}, I saw you're Business of the Week on Muntu Connected!`} />
+            <WhatsAppButton number={b.whatsapp} text={`Hi ${b.name}, I saw you're Business of the Week on Muntu Connect!`} />
             <Link href={`/directory/${b.id}`} transitionTypes={["nav-forward"]} className="btn btn-ghost">See profile <ArrowRightIcon size={16} /></Link>
           </div>
         </div>
@@ -144,7 +145,7 @@ export async function Spotlight() {
 /* ------------------------------------------------------------- Story carousel (#27) */
 export async function Stories() {
   const db = await read();
-  const palette = ["linear-gradient(135deg,#9a5a5f,#b37478)", "linear-gradient(135deg,#4f5532,#707849)", "linear-gradient(135deg,#e07a5f,#e9b949)", "linear-gradient(135deg,#6a4fd8,#1f9d8f)"];
+  const palette = ["linear-gradient(135deg,#723d25,#9a4e2e)", "linear-gradient(135deg,#46502f,#59613d)", "linear-gradient(135deg,#cf7627,#d19a36)", "linear-gradient(135deg,#20384f,#526a58)"];
   const sponsored: Story[] = db.outreach.filter((o) => o.status === "sponsored").map((o, i) => {
     const s = db.businesses.find((b) => b.id === o.sponsorBusinessId);
     return { id: o.id, quote: `${o.title}. Sponsored.`, who: s?.name ?? "A local business", detail: `${o.milestone}, ${areaById(o.area)?.name}`, color: palette[i % palette.length] };
@@ -156,4 +157,3 @@ export async function Stories() {
   ];
   return <StoriesCarousel stories={[...voices, ...sponsored].slice(0, 6)} />;
 }
-

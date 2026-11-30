@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { login, signup, type AuthState } from "./actions";
 import { DIVISIONS } from "@/lib/divisions";
@@ -9,9 +9,9 @@ import type { Role } from "@/lib/types";
 import { MailIcon, ShieldCheckIcon, SolopreneurIcon, SponsorCrestIcon, StorefrontIcon, UsersIcon } from "@/components/icons/MuntuIcons";
 
 const ROLE_OPTIONS: { id: Role; label: string; hint: string; Icon: typeof UsersIcon; color: string }[] = [
-  { id: "customer", label: "Customer", hint: "Find and book local services", Icon: UsersIcon, color: "#b37478" },
-  { id: "business", label: "Business", hint: "List your services and get bookings", Icon: StorefrontIcon, color: "#707849" },
-  { id: "admin", label: "Admin", hint: "Platform moderators (invite only)", Icon: ShieldCheckIcon, color: "#69757a" },
+  { id: "customer", label: "Customer", hint: "Find and book local services", Icon: UsersIcon, color: "#723d25" },
+  { id: "business", label: "Business", hint: "List your services and get bookings", Icon: StorefrontIcon, color: "#59613d" },
+  { id: "admin", label: "Admin", hint: "Platform moderators (invite only)", Icon: ShieldCheckIcon, color: "#63544a" },
 ];
 
 export function AuthForms({ initialMode, showDemo }: { initialMode: "login" | "signup"; showDemo: boolean }) {
@@ -19,6 +19,15 @@ export function AuthForms({ initialMode, showDemo }: { initialMode: "login" | "s
   const [role, setRole] = useState<Role>("customer");
   const [loginState, loginAction, loginPending] = useActionState<AuthState, FormData>(login, {});
   const [signupState, signupAction, signupPending] = useActionState<AuthState, FormData>(signup, {});
+  const loginForm = useRef<HTMLFormElement>(null);
+
+  function demoLogin(email: string) {
+    const form = loginForm.current;
+    if (!form) return;
+    (form.elements.namedItem("email") as HTMLInputElement).value = email;
+    (form.elements.namedItem("password") as HTMLInputElement).value = "muntu-demo-2026";
+    form.requestSubmit();
+  }
 
   return (
     <div className="card mt-6 overflow-hidden p-5 sm:p-7">
@@ -27,22 +36,26 @@ export function AuthForms({ initialMode, showDemo }: { initialMode: "login" | "s
         {(["login", "signup"] as const).map((m) => (
           <button key={m} role="tab" aria-selected={mode === m} type="button" onClick={() => setMode(m)}
             className={`relative rounded-full py-2.5 text-sm font-bold transition-colors ${mode === m ? "text-white" : "text-ink-soft"}`}>
-            {mode === m && <motion.span layoutId="auth-tab" className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(135deg,#9a5a5f,#b37478,#c8b08b)" }} transition={{ type: "spring", stiffness: 420, damping: 32 }} />}
+            {mode === m && <motion.span layoutId="auth-tab" className="absolute inset-0 rounded-full bg-protea-solid" transition={{ type: "spring", stiffness: 420, damping: 32 }} />}
             <span className="relative">{m === "login" ? "Log in" : "Sign up"}</span>
           </button>
         ))}
       </div>
 
       {mode === "login" ? (
-        <form action={loginAction} className="mt-6 space-y-4">
+        <form ref={loginForm} action={loginAction} className="mt-6 space-y-4">
           <label className="block"><span className="label">Email</span><input name="email" type="email" autoComplete="email" required className="field" /></label>
           <label className="block"><span className="label">Password</span><input name="password" type="password" autoComplete="current-password" required className="field" /></label>
           {loginState.error && <p role="alert" className="text-sm font-bold text-coral-deep">{loginState.error}</p>}
           <button className="btn btn-primary w-full" disabled={loginPending}>{loginPending ? "Logging in..." : "Log in"}</button>
           {showDemo && (
-            <p className="rounded-2xl bg-sandstone/15 p-3 text-xs text-ink-soft">
-              Dev demo accounts (password <code>muntu-demo-2026</code>): customer@demo.muntu, business@demo.muntu (mainstream electrician), dj@demo.muntu (Sound and Vibe), admin@demo.muntu.
-            </p>
+            <div className="space-y-2 rounded-2xl bg-sandstone/15 p-3">
+              <p className="text-xs text-ink-soft">Demo password: <code>muntu-demo-2026</code>. Provider opens the mainstream electrician dashboard; client opens the saved shortlist.</p>
+              <div className="grid gap-2 sm:grid-cols-2">
+                <button type="button" className="btn btn-ghost" disabled={loginPending} onClick={() => demoLogin("business@demo.muntu")}>Demo Provider Login</button>
+                <button type="button" className="btn btn-ghost" disabled={loginPending} onClick={() => demoLogin("customer@demo.muntu")}>Demo Client Login</button>
+              </div>
+            </div>
           )}
         </form>
       ) : (

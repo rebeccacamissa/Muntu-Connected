@@ -3,20 +3,14 @@ import type { ReactNode } from "react";
 import type { Notification } from "@/lib/types";
 import { BellIcon, MegaphoneIcon, SponsorCrestIcon, CalculatorIcon, ClockIcon, ShieldCheckIcon } from "@/components/icons/MuntuIcons";
 import { CountUp, Reveal, Stagger, StaggerItem } from "@/components/fx/Motion";
-import { EmptyState, FloatingFlora } from "@/components/fx/Art";
+import { EmptyState } from "@/components/fx/Art";
 import { MarkReadButton } from "./MarkReadButton";
 
-const HERO: Record<string, string> = {
-  customer: "linear-gradient(135deg,#e0628f,#e07a5f 55%,#e9b949)",
-  business: "linear-gradient(135deg,#1f9d8f,#2fb2c4 50%,#5b44c8)",
-  admin: "linear-gradient(135deg,#5b44c8,#3f2aa0 50%,#e0628f)",
-};
-
-/** Colour-blocked dashboard banner. */
-export function DashboardHeader({ eyebrow, title, children, tone = "customer" }: { eyebrow: string; title: string; children?: ReactNode; tone?: keyof typeof HERO }) {
+/** Textured dashboard banner. */
+export function DashboardHeader({ eyebrow, title, children, tone = "customer" }: { eyebrow: string; title: string; children?: ReactNode; tone?: "customer" | "business" | "admin" }) {
   return (
-    <header className="relative -mx-4 overflow-hidden px-4 py-8 text-white sm:mx-0 sm:rounded-[2.5rem] sm:px-8" style={{ background: HERO[tone] }}>
-      <FloatingFlora />
+    <header className="editorial-banner relative -mx-4 overflow-hidden px-4 py-8 sm:mx-0 sm:rounded-xl sm:px-8" data-tone={tone}>
+      <div aria-hidden className="pattern-kente absolute inset-y-0 right-0 w-2/5 opacity-10" style={{ backgroundColor: "var(--gold)" }} />
       <div className="relative flex flex-wrap items-end justify-between gap-4">
         <Reveal>
           <p className="text-xs font-bold uppercase tracking-widest text-white/85">{eyebrow}</p>
@@ -51,12 +45,12 @@ export function Panel({ id, title, icon, action, children, className = "", tone 
 }
 
 const STAT_BG = {
-  pink: "linear-gradient(135deg,#e0628f,#e07a5f)",
-  teal: "linear-gradient(135deg,#1f9d8f,#2fb2c4)",
-  indigo: "linear-gradient(135deg,#5b44c8,#6a4fd8)",
-  gold: "linear-gradient(135deg,#e9b949,#e8902a)",
-  lime: "linear-gradient(135deg,#8fbf3f,#1f9d8f)",
-  coral: "linear-gradient(135deg,#e07a5f,#b8335f)",
+  pink: "linear-gradient(135deg,#723d25,#9a4e2e)",
+  teal: "linear-gradient(135deg,#46502f,#59613d)",
+  indigo: "linear-gradient(135deg,#20384f,#25415c)",
+  gold: "linear-gradient(135deg,#765b2f,#b27a28)",
+  lime: "linear-gradient(135deg,#46502f,#69734a)",
+  coral: "linear-gradient(135deg,#813717,#b04f23)",
 } as const;
 
 /** Colour-block stat tile with a count-up number (#53, #54). */
@@ -72,7 +66,7 @@ export function Stat({ label, value, hint, color = "teal", suffix, prefix, text 
 }
 
 const KIND_ICON = { "gig-alert": MegaphoneIcon, quote: CalculatorIcon, booking: ClockIcon, badge: ShieldCheckIcon, sponsor: SponsorCrestIcon } as const;
-const KIND_COLOR = { "gig-alert": "#5b44c8", quote: "#1f9d8f", booking: "#e8902a", badge: "#2fb2c4", sponsor: "#e0628f" } as const;
+const KIND_COLOR = { "gig-alert": "#25415c", quote: "#526a58", booking: "#cf7627", badge: "#59777a", sponsor: "#9a4e2e" } as const;
 
 export function NotificationList({ items }: { items: Notification[] }) {
   const unread = items.some((n) => !n.read);

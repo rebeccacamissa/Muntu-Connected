@@ -25,7 +25,7 @@ interface BioDraft {
   source: "claude" | "template";
 }
 
-const SYSTEM = `You write short directory profiles for small businesses on Muntu Connected, a Cape Town marketplace for informal solopreneurs and mainstream businesses.
+const SYSTEM = `You write short directory profiles for small businesses on Muntu Connect, a Cape Town marketplace for informal solopreneurs and mainstream businesses.
 Write in clear South African English that a customer reads on a phone. Be specific and grounded in the keywords; never invent qualifications, awards, years of experience, prices or certifications that the keywords don't state. Do not use emoji.
 Return JSON only: {"tagline": string (max 90 chars), "bio": string (60-110 words, 2 short paragraphs separated by \\n\\n), "services": string[] (3-5 one-line service descriptions, max 80 chars each)}.`;
 
@@ -99,7 +99,7 @@ function templateDraft(p: { name: string; divisionName: string; industry: string
   }[p.tone as "warm"];
   return {
     tagline: `${kws[0] ? kws[0][0].toUpperCase() + kws[0].slice(1) : p.divisionName} in ${p.area}`.slice(0, 90),
-    bio: `${opener} We focus on ${list}, done properly and priced fairly.\n\nBook through Muntu Connected or message us directly on WhatsApp. We confirm quickly and keep you updated, load-shedding or not.`,
+    bio: `${opener} We focus on ${list}, done properly and priced fairly.\n\nBook through Muntu Connect or message us directly on WhatsApp. We confirm quickly and keep you updated, load-shedding or not.`,
     services: kws.slice(0, 5).map((k) => `${k[0].toUpperCase()}${k.slice(1)}, tailored to what you need`),
     source: "template",
   };

@@ -64,6 +64,10 @@ export interface Business {
   whatsapp: string; // E.164 digits without '+', e.g. 27821234567
   power: PowerStatus;
   powerUpdatedAt: number;
+  availableToday?: boolean;
+  backupSpec?: string;
+  vouchedBy?: string[];
+  hours?: string[];
   services: ServiceItem[];
   mobile?: { enabled: boolean; baseFee: number; perKm: number; freeKm: number; maxKm: number };
   /** Mainstream only: monthly sponsorship quota (2–5). */

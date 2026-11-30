@@ -6,7 +6,9 @@ import { AnimatePresence, motion } from "motion/react";
 import { AREAS, areaById } from "@/lib/transport";
 import { divisionById } from "@/lib/divisions";
 import { CloseIcon } from "@/components/icons/MuntuIcons";
-import { DIVISION_ICONS, PowerBadge, WhatsAppButton } from "./Badges";
+import { DIVISION_ICONS, POWER_META, PowerBadge } from "./Badges";
+import { BookingBuilder } from "./BookingBuilder";
+import { usePrefs } from "@/components/prefs/PrefsProvider";
 import type { CardBusiness } from "./BusinessCard";
 
 /** Illustrated SVG map of Cape Town with animated pins (#35). No map service, no tiles. */
@@ -21,7 +23,7 @@ export function CapeTownBase({ children, className = "" }: { children?: React.Re
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className={className} role="img" aria-label="Illustrated map of Cape Town">
       <defs>
-        <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#2fb2c4" /><stop offset="1" stopColor="#5b44c8" /></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#59777a" /><stop offset="1" stopColor="#25415c" /></linearGradient>
         <pattern id="waves" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 6c6-6 12 6 24 0" fill="none" stroke="#fff" strokeOpacity="0.25" strokeWidth="1.5" /></pattern>
       </defs>
       <rect width={W} height={H} fill="url(#sea)" opacity="0.85" />
@@ -41,6 +43,7 @@ export function CapeTownBase({ children, className = "" }: { children?: React.Re
 
 export function MapView({ businesses }: { businesses: CardBusiness[] }) {
   const [sel, setSel] = useState<string | null>(null);
+  const { motionOff } = usePrefs();
   const selected = businesses.find((b) => b.id === sel);
 
   // Spread businesses that share an area around its centre.
@@ -60,7 +63,7 @@ export function MapView({ businesses }: { businesses: CardBusiness[] }) {
     <div className="card relative overflow-hidden p-2">
       <CapeTownBase className="w-full">
         {pins.map(({ b, x, y }, i) => {
-          const div = divisionById(b.division);
+          const power = POWER_META[b.power];
           const active = sel === b.id;
           return (
             <motion.g
@@ -72,25 +75,25 @@ export function MapView({ businesses }: { businesses: CardBusiness[] }) {
               onClick={() => setSel(active ? null : b.id)}
               role="button"
               tabIndex={0}
-              aria-label={`${b.name}, ${div.name}`}
+              aria-label={`${b.name}, ${power.label}`}
               onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setSel(active ? null : b.id)}
             >
-              {b.power !== "offline" && (
-                <circle cx={x} cy={y} r="8" fill={div.hex} opacity="0.4">
+              {b.power !== "offline" && !motionOff && (
+                <circle cx={x} cy={y} r="8" fill={power.bg} opacity="0.4">
                   <animate attributeName="r" values="8;18;8" dur="2.4s" repeatCount="indefinite" />
                   <animate attributeName="opacity" values="0.45;0;0.45" dur="2.4s" repeatCount="indefinite" />
                 </circle>
               )}
-              <path d={`M${x} ${y} c-7-8-9-12-9-16a9 9 0 0 1 18 0c0 4-2 8-9 16Z`} fill={div.hex} stroke="#fff" strokeWidth={active ? 3 : 1.5} transform={active ? `translate(0 -3)` : undefined} />
+              <path d={`M${x} ${y} c-7-8-9-12-9-16a9 9 0 0 1 18 0c0 4-2 8-9 16Z`} fill={power.bg} stroke="#fff" strokeWidth={active ? 3 : 1.5} transform={active ? `translate(0 -3)` : undefined} />
               <circle cx={x} cy={y - 16} r="3.2" fill="#fff" />
             </motion.g>
           );
         })}
       </CapeTownBase>
 
-      <div className="flex flex-wrap gap-2 p-2 text-xs font-bold">
-        {[...new Set(businesses.map((b) => b.division))].map((d) => (
-          <span key={d} className="inline-flex items-center gap-1"><span className="h-3 w-3 rounded-full" style={{ background: divisionById(d).hex }} /> {divisionById(d).name}</span>
+      <div className="flex flex-wrap gap-2 p-2 text-xs font-bold" aria-label="Power status legend">
+        {(Object.keys(POWER_META) as (keyof typeof POWER_META)[]).map((status) => (
+          <span key={status} className="inline-flex items-center gap-1"><span className="h-3 w-3 rounded-full" style={{ background: POWER_META[status].bg }} /> {POWER_META[status].label}</span>
         ))}
       </div>
 
@@ -111,7 +114,7 @@ export function MapView({ businesses }: { businesses: CardBusiness[] }) {
             <p className="text-xs text-ink-soft">{areaById(selected.area)?.name}</p>
             <div className="mt-2"><PowerBadge status={selected.power} /></div>
             <div className="mt-3 flex gap-2">
-              <WhatsAppButton number={selected.whatsapp} text={`Hi ${selected.name}, I found you on Muntu Connected.`} className="flex-1" />
+              <BookingBuilder business={selected} />
               <Link href={`/directory/${selected.id}`} transitionTypes={["nav-forward"]} className="btn btn-ghost">View</Link>
             </div>
           </motion.div>

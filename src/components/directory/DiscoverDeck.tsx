@@ -11,7 +11,8 @@ import { Stars } from "@/components/fx/Motion";
 import { burst } from "@/components/fx/confetti";
 import { useToast } from "@/components/fx/Toast";
 import { EmptyState } from "@/components/fx/Art";
-import { ClassificationBadge, PowerBadge, WhatsAppButton } from "./Badges";
+import { ClassificationBadge, PowerBadge } from "./Badges";
+import { BookingBuilder } from "./BookingBuilder";
 import { DivisionBand, type CardBusiness } from "./BusinessCard";
 
 /** Swipe-card "Discover" mode (#36): right = save, left = skip. Buttons for non-touch users. */
@@ -26,7 +27,7 @@ export function DiscoverDeck({ businesses, canFavorite, favorites }: { businesse
     if (!current) return;
     setDir(like ? 1 : -1);
     if (like) {
-      burst({ x: window.innerWidth / 2, y: window.innerHeight / 2 }, { shape: "petal", count: 18, colors: ["#e0628f", "#e9b949", "#e07a5f"] });
+      burst({ x: window.innerWidth / 2, y: window.innerHeight / 2 }, { shape: "petal", count: 18, colors: ["#9a4e2e", "#d19a36", "#c45a2a"] });
       if (canFavorite && !favorites.includes(current.id)) {
         const r = await toggleFavorite(current.id);
         toast(r.ok ? { kind: "celebrate", title: `Saved ${current.name}` } : { kind: "error", title: r.error });
@@ -58,7 +59,7 @@ export function DiscoverDeck({ businesses, canFavorite, favorites }: { businesse
           <CloseIcon size={28} />
         </motion.button>
         <span className="text-sm font-bold text-ink-soft">{index + 1} / {businesses.length}</span>
-        <motion.button whileTap={{ scale: 0.85 }} whileHover={{ rotate: 10 }} onClick={() => decide(true)} className="grid h-16 w-16 place-items-center rounded-full text-white shadow-lg" style={{ background: "linear-gradient(135deg,#e0628f,#e07a5f)" }} aria-label="Save">
+        <motion.button whileTap={{ scale: 0.85 }} whileHover={{ rotate: 10 }} onClick={() => decide(true)} className="grid h-16 w-16 place-items-center rounded-full bg-protea-solid text-white shadow-lg" aria-label="Save">
           <HeartIcon size={28} filled />
         </motion.button>
       </div>
@@ -111,7 +112,7 @@ function DeckCard({ b, behind }: { b: CardBusiness; behind?: boolean }) {
         <p className="flex items-center gap-1 text-xs text-ink-soft"><MapPinIcon size={14} /> {areaById(b.area)?.name}</p>
         {!behind && (
           <div className="mt-auto flex gap-2" onPointerDownCapture={(e) => e.stopPropagation()}>
-            <WhatsAppButton number={b.whatsapp} text={`Hi ${b.name}, I found you on Muntu Connected.`} className="flex-1" />
+            <BookingBuilder business={b} />
             <Link href={`/directory/${b.id}`} transitionTypes={["nav-forward"]} className="btn btn-ghost">View</Link>
           </div>
         )}

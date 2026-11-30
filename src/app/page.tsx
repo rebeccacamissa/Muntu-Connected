@@ -44,9 +44,9 @@ export default function Home() {
         </div>
 
         {/* Who's open right now */}
-        <section aria-labelledby="open-title" className="tint-sage -mx-4 px-4 py-10 sm:rounded-[2.5rem] sm:px-8">
+        <section aria-labelledby="open-title" className="open-now-section tint-sage -mx-4 px-4 py-10 sm:px-8">
           <Reveal className="flex flex-wrap items-end justify-between gap-3">
-            <h2 id="open-title" className="display-heading text-3xl">Who&apos;s open <span className="text-fynbos-deep">right now</span></h2>
+            <h2 id="open-title" className="open-now-heading display-heading text-3xl">Who&apos;s open <span className="text-fynbos-deep">right now</span></h2>
             <div className="flex gap-3 text-xs font-bold">
               {(["grid", "backup"] as const).map((p) => <span key={p} className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full" style={{ background: POWER_META[p].bg }} /> {POWER_META[p].label}</span>)}
             </div>
@@ -94,12 +94,12 @@ export default function Home() {
 
         {/* CTA */}
         <Reveal>
-          <section className="relative overflow-hidden rounded-[2.5rem] p-8 text-center text-white sm:p-14" style={{ background: "linear-gradient(135deg,#9a5a5f,#b37478 40%,#707849)" }}>
+          <section className="editorial-cta relative overflow-hidden rounded-xl p-8 text-center sm:p-14">
             <Protea className="ld-hide absolute -left-6 -top-6 h-40 w-40 text-white/15" style={{ animation: "spin 30s linear infinite" }} />
             <Protea className="ld-hide absolute -bottom-10 -right-6 h-52 w-52 text-white/10" style={{ animation: "float 9s ease-in-out infinite" }} />
             <h2 className="relative font-display text-3xl font-extrabold sm:text-5xl">Got a hustle? Get listed.</h2>
             <p className="relative mx-auto mt-3 max-w-lg text-white/90">Free for solopreneurs. Show your power status, take bookings and pre-orders, and reach customers across Cape Town.</p>
-            <Link href="/auth?mode=signup" className="btn relative mt-6 bg-white !px-7 text-[#9a5a5f] hover:bg-[#f6e9ea]">Join Muntu Connected <ArrowRightIcon size={18} /></Link>
+            <Link href="/auth?mode=signup" className="btn relative mt-6 bg-canvas !px-7 text-protea-deep hover:bg-raised">Join Muntu Connect <ArrowRightIcon size={18} /></Link>
           </section>
         </Reveal>
       </div>

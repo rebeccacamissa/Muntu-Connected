@@ -8,8 +8,11 @@ import { getCurrentUser } from "@/lib/auth";
 import { complianceFor } from "@/lib/compliance";
 import { divisionById } from "@/lib/divisions";
 import { areaById } from "@/lib/transport";
-import { ClassificationBadge, ComplianceMeter, DIVISION_ICONS, PowerBadge, WhatsAppButton } from "@/components/directory/Badges";
+import { ClassificationBadge, ComplianceMeter, DIVISION_ICONS, PowerBadge } from "@/components/directory/Badges";
 import { FavoriteButton } from "@/components/directory/FavoriteButton";
+import { BookingBuilder } from "@/components/directory/BookingBuilder";
+import { ShareBusinessCard } from "@/components/directory/ShareBusinessCard";
+import { TrustVouches } from "@/components/directory/BusinessCard";
 import { BookingRequest } from "@/components/directory/BookingRequest";
 import { PreorderTracker } from "@/components/workflows/PreorderTracker";
 import { QuoteEstimator } from "@/components/workflows/QuoteEstimator";
@@ -62,7 +65,9 @@ async function BusinessPageContent({ params }: PageProps<"/directory/[id]">) {
           </div>
           {b.tagline && <p className="text-xl font-semibold">{b.tagline}</p>}
           <div className="flex flex-wrap gap-2">
-            <WhatsAppButton number={b.whatsapp} text={`Hi ${b.name}, I found you on Muntu Connected.`} label="Message on WhatsApp" />
+            <BookingBuilder business={b} />
+            <ShareBusinessCard business={b} href={`/directory/${b.id}`} />
+            <Link href={`/transport?to=${encodeURIComponent(b.area)}`} className="btn btn-ghost">Plan Route to This Business</Link>
           </div>
         </div>
       </header>
@@ -75,6 +80,10 @@ async function BusinessPageContent({ params }: PageProps<"/directory/[id]">) {
               {b.bio.split(/\n\n+/).map((p, i) => <p key={i} className="mt-2 text-ink-soft">{p}</p>)}
             </section></Reveal>
           )}
+
+          {b.vouchedBy?.length ? (
+            <Reveal><section className="card p-5"><TrustVouches peers={b.vouchedBy.flatMap((id) => { const peer = db.businesses.find((candidate) => candidate.id === id && candidate.badgeStatus === "approved"); return peer ? [{ id: peer.id, name: peer.name }] : []; })} /></section></Reveal>
+          ) : null}
 
           <Reveal><section className="card tint-sun p-5">
             <h2 className="text-xl font-extrabold">Services</h2>
